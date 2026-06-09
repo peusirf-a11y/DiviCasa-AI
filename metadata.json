@@ -1,0 +1,6 @@
+{
+  "name": "DiviCasa AI",
+  "description": "Cálculo inteligente e divisão justa de despesas domésticas baseada em renda, benefícios, filhos, dependentes, pets e situação financeira.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

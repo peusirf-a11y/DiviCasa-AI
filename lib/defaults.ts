@@ -1,0 +1,211 @@
+import { HouseholdState } from "./types";
+
+export const DEFAULT_HOUSEHOLD: HouseholdState = {
+  name: "Apartamento 402",
+  type: "Apartamento",
+  configured: false,
+  activeMethod: "proportional_income",
+  residents: [
+    {
+      id: "res-carlos",
+      name: "Carlos Silva",
+      age: 32,
+      relationship: "Titular",
+      jobSituation: "CLT",
+      salary: 8500,
+      extraIncome: 400,
+      foodVoucher: 600,
+      mealVoucher: 400,
+      otherBenefits: 0,
+    },
+    {
+      id: "res-mariana",
+      name: "Mariana Costa",
+      age: 28,
+      relationship: "Parceiro(a)",
+      jobSituation: "Autônomo",
+      salary: 5750,
+      extraIncome: 0,
+      foodVoucher: 0,
+      mealVoucher: 0,
+      otherBenefits: 0,
+    }
+  ],
+  dependents: [
+    {
+      id: "dep-sofia",
+      name: "Sofia Costa Silva",
+      age: 6,
+      type: "filho",
+      custody: "integral",
+      monthlyCost: 1200,
+      responsibleId: "res-carlos",
+    }
+  ],
+  pets: [
+    {
+      id: "pet-max",
+      name: "Max",
+      species: "Cão",
+      size: "Médio",
+      foodCost: 180,
+      vetCost: 100,
+      medsCost: 40,
+      otherCost: 0,
+      responsibleId: "res-mariana",
+    }
+  ],
+  expenses: [
+    {
+      id: "exp-1",
+      name: "Aluguel & Condomínio",
+      category: "Aluguel ou Financiamento",
+      value: 3500,
+      frequency: "mensal",
+      notes: "Vence dia 10",
+    },
+    {
+      id: "exp-2",
+      name: "Supermercado Angeloni",
+      category: "Mercado",
+      value: 1800,
+      frequency: "mensal",
+      notes: "Compras mensais para casa",
+    },
+    {
+      id: "exp-3",
+      name: "Conta de Luz - Celesc",
+      category: "Energia",
+      value: 412.80,
+      frequency: "mensal",
+      notes: "Padrão de consumo médio",
+    },
+    {
+      id: "exp-4",
+      name: "Internet Fibra",
+      category: "Internet",
+      value: 120,
+      frequency: "mensal",
+      notes: "Contrato Claro 500MB",
+    },
+    {
+      id: "exp-5",
+      name: "Plano de Saúde",
+      category: "Saúde",
+      value: 1250,
+      frequency: "mensal",
+      notes: "Coparticipativo",
+    },
+    {
+      id: "exp-6",
+      name: "Ração e Banho Petz",
+      category: "Pets",
+      value: 185,
+      frequency: "mensal",
+      notes: "Gastos recorrentes do Max",
+    },
+    {
+      id: "exp-7",
+      name: "Gás - Ultragaz",
+      category: "Gás",
+      value: 98,
+      frequency: "mensal",
+      notes: "Troca bimestral média",
+    },
+    {
+      id: "exp-8",
+      name: "Conta de Água - Casan",
+      category: "Água",
+      value: 145.20,
+      frequency: "mensal",
+      notes: "Taxa mínima + consumo",
+    },
+  ],
+  individualExpenses: [
+    {
+      id: "ind-1",
+      name: "Academia Smart Fit",
+      value: 140,
+      category: "Academia",
+      responsibleId: "res-carlos",
+    },
+    {
+      id: "ind-2",
+      name: "Financiamento do Carro",
+      value: 780,
+      category: "Financiamento",
+      responsibleId: "res-carlos",
+    },
+    {
+      id: "ind-3",
+      name: "Curso Particular de Inglês",
+      value: 320,
+      category: "Curso",
+      responsibleId: "res-mariana",
+    },
+  ],
+  householdFunds: [
+    {
+      id: "fund-1",
+      name: "Reserva de Emergência",
+      type: "percentage",
+      value: 5,
+    },
+    {
+      id: "fund-2",
+      name: "Fundo de Manutenção",
+      type: "fixed",
+      value: 200,
+    }
+  ],
+  financialGoals: [
+    {
+      id: "goal-1",
+      name: "Trocar Geladeira Frost Free",
+      targetValue: 3600,
+      deadlineMonths: 12,
+      responsibleIds: ["res-carlos", "res-mariana"],
+    }
+  ],
+  customWeights: [
+    { residentId: "res-carlos", percentage: 50 },
+    { residentId: "res-mariana", percentage: 50 },
+  ],
+  maxResidentsLimit: 2,
+  maxChildrenLimit: 1,
+  maxPetsLimit: 1,
+};
+
+export const EXPENSE_CATEGORIES = [
+  "Aluguel ou Financiamento",
+  "Condomínio",
+  "Água",
+  "Energia",
+  "Gás",
+  "Internet",
+  "Mercado",
+  "Limpeza",
+  "Transporte",
+  "Saúde",
+  "Educação",
+  "Assinaturas",
+  "Pets",
+  "Outros",
+];
+
+export const CATEGORY_COLORS: { [key: string]: string } = {
+  "Aluguel ou Financiamento": "bg-blue-500",
+  "Condomínio": "bg-indigo-500",
+  "Água": "bg-sky-500",
+  "Energia": "bg-amber-500",
+  "Gás": "bg-orange-500",
+  "Internet": "bg-purple-500",
+  "Mercado": "bg-emerald-500",
+  "Limpeza": "bg-teal-500",
+  "Transporte": "bg-rose-500",
+  "Saúde": "bg-pink-500",
+  "Educação": "bg-violet-500",
+  "Assinaturas": "bg-fuchsia-500",
+  "Pets": "bg-yellow-500",
+  "Outros": "bg-slate-500",
+};
